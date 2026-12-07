@@ -1,16 +1,29 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "measuredhere",
+  "title": "Measured Here",
+  "description": "Trace a harbour height, an airport temperature or Canada’s clock offset back to its published value. Change one assumption and download the calculation.",
+  "category": "field-kit",
+  "tags": [
+    "Canada",
+    "measurement",
+    "science",
+    "clocks",
+    "UTC",
+    "gauges",
+    "Halifax",
+    "Vancouver",
+    "Montreal",
+    "data",
+    "uncertainty",
+    "rounding"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/measuredhere/",
+  "source": "https://github.com/jsdyer/measuredhere",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Fixed teaching examples from Fisheries and Oceans Canada, Environment and Climate Change Canada and BIPM Circular T. Every reading links to the original source."
   }
 }
