@@ -1,3 +1,4 @@
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -39,7 +40,8 @@ def main():
         ("127.0.0.1", 0), partial(Quiet, directory=root / "dist")
     ) as server, sync_playwright() as p:
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+        (root / "browser-checks").mkdir(exist_ok=True)
         for width in [1280, 360]:
             page = browser.new_page(viewport={"width": width, "height": 900})
             errors = []
@@ -59,6 +61,25 @@ def main():
             assert page.locator("#sources a").count() > 0
             page.screenshot(path=root / f"browser-checks/{width}.png", full_page=True)
             exercise(page)
+            page.click("[data-kind=rotation]")
+            page.wait_for_selector("#rot-main")
+            page.fill("#rot-date", "2000-02-29")
+            page.select_option("#rot-mode","anniversary")
+            assert "February 29, 2000" in page.text_content("#rot-stamp"), page.text_content("#rot-stamp")
+            page.click("#rot-short")
+            assert "shorter" in page.inner_text("#rot-main")
+            page.click("#share")
+            day = page.input_value("#rot-date")
+            page.reload()
+            page.wait_for_selector("#rot-main")
+            assert page.input_value("#rot-date") == day
+            assert page.input_value("#rot-mode") == "anniversary"
+            page.locator("#rotation").screenshot(path=root / f"browser-checks/rotation{width}.png")
+            with page.expect_download() as event:
+                page.click("#rot-csv")
+            assert "Estimated day (s)" in event.value.path().read_text()
+            page.click("[data-kind=clock]")
+            assert not page.locator("#rotation").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors and not foreign, (errors, foreign)
             page.close()

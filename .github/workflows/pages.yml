@@ -4,10 +4,45 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '37 14 * * 3'
+concurrency:
+  group: measuredhere-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      snapshot: ${{ steps.save.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check IERS Earth rotation series
+        run: python3 scripts/rotation.py
+      - name: Validate rotation data before saving
+        run: python3 -m unittest discover -s tests -v
+      - name: Save the validated edition
+        id: save
+        run: |
+          git add web/data/rotation*.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Check IERS daily length of day"
+            git push origin HEAD:main
+          fi
+          echo "snapshot=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   build:
+    needs: refresh
+    if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -16,6 +51,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          ref: ${{ needs.refresh.outputs.snapshot || github.sha }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -66,7 +102,7 @@ jobs:
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    if: always() && needs.build.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

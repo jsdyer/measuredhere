@@ -1,7 +1,7 @@
 {
   "id": "measuredhere",
   "title": "Measured Here",
-  "description": "Trace a harbour height, an airport temperature or Canada’s clock offset back to its published value. Change one assumption and download the calculation.",
+  "description": "Find out how long the day you were born lasted. Explore Earth’s rotation, Canadian harbour levels, airport temperatures and official time.",
   "category": "field-kit",
   "tags": [
     "Canada",
@@ -15,7 +15,11 @@
     "Montreal",
     "data",
     "uncertainty",
-    "rounding"
+    "rounding",
+    "Earth rotation",
+    "length of day",
+    "IERS",
+    "birthday"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/measuredhere/",
@@ -23,7 +27,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "reference",
-    "detail": "Fixed teaching examples from Fisheries and Oceans Canada, Environment and Climate Change Canada and BIPM Circular T. Every reading links to the original source."
+    "mode": "mixed",
+    "detail": "Weekly checks of IERS daily rotation estimates since 1962 alongside fixed CHS, ECCC and BIPM examples. Dates are processed locally."
   }
 }

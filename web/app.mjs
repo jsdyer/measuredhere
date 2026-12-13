@@ -1,3 +1,4 @@
+import {initRotation} from './rotation.mjs';
 import {
   $,
   el,
@@ -130,11 +131,21 @@ const lessons = {
 async function main() {
   const [all, cfg] = await Promise.all([read('readings'), read('settings')]);
   let e, idx, k;
+  const rotation = initRotation();
+  function showRotation(on) {
+    $('desk').hidden = $('explain').hidden = on;
+    $('rotation').hidden = !on;
+    if(on) {
+      for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.kind === 'rotation'));
+      rotation.show();
+    }
+  }
   const first =
     all.find((r) => r.id === params.get('series')) ||
     all.find((r) => r.id === cfg.first) ||
     all[0];
   function setup(id, initial = false) {
+    showRotation(false);
     e = all.find((r) => r.id === id);
     const spec = cfg.lessons[e.kind],
       l = lessons[e.kind];
@@ -262,7 +273,11 @@ async function main() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(u), 2000);
   };
+  const rotate = button('Earth rotation', () => showRotation(true));
+  rotate.dataset.kind = 'rotation';
+  $('tabs').append(rotate);
   setup(first.id, true);
-  ready(() => ({ series: e.id, i: idx, setting: k }));
+  if(params.get('series')==='rotation') showRotation(true);
+  ready(() => !$('rotation').hidden ? rotation.state() : ({ series: e.id, i: idx, setting: k }));
 }
 main().catch(fail);

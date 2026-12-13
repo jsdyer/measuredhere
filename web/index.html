@@ -28,7 +28,7 @@
     <main id="main">
       <div class="intro">
         <div class="kicker">
-          The measurement desk &nbsp; / &nbsp; Three Canadian records
+          The measurement desk &nbsp; / &nbsp; Canadian records and Earth rotation
         </div>
         <h1>{{TITLE}}</h1>
         <p>{{DESCRIPTION}}</p>
@@ -41,6 +41,44 @@
       >
       <div id="work" hidden>
         <div id="tabs" class="tabs"></div>
+        <section class="panel" id="rotation" hidden>
+          <h2>How long was the day you were born?</h2>
+          <p>Earth spins a little faster on some days. Pick any date to see how its rotation compares with a standard 24-hour day.</p>
+          <p id="rot-load" role="status">Loading Earth rotation records…</p>
+          <div id="rot-body" hidden>
+            <div class="split">
+              <div>
+                <div class="rot-inputs">
+                  <label>Choose a date<input id="rot-date" type="date" required></label>
+                  <label>Compare with<input id="rot-other" type="date" required></label>
+                </div>
+                <p class="hint" id="rot-period"></p>
+                <div class="row"><button id="rot-latest">Latest</button><button id="rot-short">Shortest day</button><button id="rot-long">Longest day</button></div>
+                <p class="hint">The buttons use the full record. Your dates stay in your browser unless you share them.</p>
+              </div>
+              <article class="frame" aria-live="polite">
+                <p id="rot-stamp" class="tag"></p>
+                <strong id="rot-main"></strong>
+                <p id="rot-time"></p>
+                <p id="rot-versus"></p>
+              </article>
+            </div>
+            <div class="controls gap">
+              <label class="wide">Plot the difference from 24 hours<select id="rot-mode"><option value="year">Each day in this year</option><option value="anniversary">This month and day across years</option></select></label>
+              <button id="rot-csv">Download plotted days</button>
+            </div>
+            <p class="hint" id="rot-summary"></p>
+            <canvas id="rot-plot" role="img" aria-label="Daily differences in milliseconds"></canvas>
+            <label>Move through the plotted days<input type="range" min="0" id="rot-cursor"></label>
+            <p id="rot-range"></p>
+            <details><summary>Check this calculation and its uncertainty</summary>
+              <p id="rot-row"></p>
+              <p>These are estimates of the length of a mean solar day from Earth’s rotation, sampled at midnight UTC. Daylight hours depend on where you are. Changes to civil clocks and leap seconds are separate.</p>
+              <p>The shaded band shows the published error on each estimate. In early records the error can be larger than the difference being measured.</p>
+              <a id="rot-source" href="https://datacenter.iers.org/data/latestVersion/EOP_20u24_C04_one_file_1962-now.txt">IERS C04 source file</a> · <a href="https://www.iers.org/iers/en/service/glossary/functions/glossary/L">Length of day definition</a>
+            </details>
+          </div>
+        </section>
         <section class="panel" id="desk">
           <div class="split">
             <figure class="frame">
@@ -82,7 +120,7 @@
           <svg id="trace" viewBox="0 0 720 145" aria-hidden="true"></svg>
           <p id="limits" class="hint"></p>
         </section>
-        <section class="panel gap">
+        <section class="panel gap" id="explain">
           <h2>How the number gets here</h2>
           <ol id="steps"></ol>
           <p id="caution" class="notice"></p>
@@ -104,8 +142,9 @@
       <!-- common-use-links -->
       <section id="sources">
         <h2>Sources and method</h2>
+        <p>Earth rotation uses the International Earth Rotation and Reference Systems Service (IERS) EOP 20u24 C04 series at 00 UTC, checked weekly. The record trails the present by several weeks. <a href="https://datacenter.iers.org/data/latestVersion/EOP_20u24_C04_one_file_1962-now.txt">Daily estimates and errors</a> · <a href="/sunledger/">Check daylight hours in Sun Ledger</a></p>
         <p>
-          These are fixed examples. The harbour series keeps each whole UTC hour
+          The Canadian measurements are fixed examples. The harbour series keeps each whole UTC hour
           on January 1, 2025 from the Canadian Hydrographic Service water level
           observations. Each station has a local reference. Moving the gold line
           is a hypothetical change of zero. For navigation consult current
