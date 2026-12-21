@@ -12,3 +12,12 @@ test('round half away from zero and subtract clock shift', () => {
   assert.equal(derive({ kind: 'air' }, { value: -1.5 }, 0).result, -2);
   assert.equal(derive({ kind: 'clock' }, { value: -4.7 }, -4.7).result, 0);
 });
+
+import {atExtreme} from '../web/model.mjs';
+test('extreme readings preserve negatives, ties and wraparound', () => {
+  const values = [-1, -2, -1, -3];
+  assert.equal(atExtreme(values, 0, true), 2);
+  assert.equal(atExtreme(values, 2, true), 0);
+  assert.equal(atExtreme(values, 0, false), 3);
+  assert.equal(atExtreme([0], 0, true), 0);
+});

@@ -6,6 +6,8 @@ Trace a harbour height, an airport temperature or Canada’s clock offset back t
 Choose Earth rotation to compare any two days since 1962 and trace the same calendar date across years. Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together.
 <!-- /coolcode:guide -->
 
+Use Earlier and Later to step one saved observation at a time. Lowest and Highest inspect published values within the current harbour, temperature or clock series. Repeated presses cycle through tied readings. Changing the illustration setting does not change which observation ranks highest or lowest. The existing share link retains your selection.
+
 ## Reading the examples
 
 The [CHS](https://www.tides.gc.ca/en/stations/00490) wlo examples retain the original object at each whole UTC hour. The [ECCC](https://api.weather.gc.ca/collections/climate-hourly?f=html) example retains each feature’s properties for a local standard day, including UTC and quality flags. These Canadian data contain information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Cite both the originating agency and this adaptation. Never use this historical illustration for navigation.

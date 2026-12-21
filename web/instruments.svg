@@ -1,0 +1,33 @@
+<svg viewBox="0 0 384 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#14677d" stroke-opacity=".27"/></pattern>
+ <linearGradient id="case" x2="1" y2="1"><stop stop-color="#f2f6dd"/><stop offset=".3" stop-color="#79adaf"/><stop offset=".6" stop-color="#ecfffd"/><stop offset="1" stop-color="#23728b"/></linearGradient>
+</defs>
+<circle cx="181" cy="109" r="108" fill="url(#grid)"/>
+<g stroke="#123d4c" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 99H62L73 66 87 149 100 83 108 99H368" stroke="#13828b" stroke-width="3"/>
+<g transform="translate(26 148) rotate(-12)">
+ <rect y="6" width="315" height="46" rx="5" fill="#234151" stroke-width="3"/>
+ <rect width="315" height="45" rx="5" fill="#ffd366" stroke-width="3"/>
+ <path d="M20 0v22M27 0v11M34 0v11M41 0v11M48 0v11M55 0v22M62 0v11M69 0v11M76 0v11M83 0v11M90 0v22M97 0v11M104 0v11M111 0v11M118 0v11M125 0v22M132 0v11M139 0v11M146 0v11M153 0v11M160 0v22M167 0v11M174 0v11M181 0v11M188 0v11M195 0v22M202 0v11M209 0v11M216 0v11M223 0v11M230 0v22M237 0v11M244 0v11M251 0v11M258 0v11M265 0v22M272 0v11M279 0v11M286 0v11M293 0v11" stroke-width="1.4"/><path d="M15 33H300" stroke="#d9932b" stroke-width="2"/>
+</g>
+<g transform="translate(184 125) rotate(-13)">
+ <circle cy="-83" r="18" stroke-width="4" fill="none"/>
+ <rect x="-12" y="-94" width="24" height="13" rx="3" fill="#e88c36" stroke-width="2"/>
+ <path d="M-4-81V-73H4V-81M-6-89H6" stroke-width="3"/>
+ <rect x="-10" y="-85" width="20" height="17" rx="2" transform="rotate(43)" fill="#f25a3b" stroke-width="3"/>
+ <circle cy="6" r="78" fill="#22576c" stroke-width="3"/>
+ <circle r="78" fill="url(#case)" stroke-width="3"/>
+ <circle r="66" fill="#fffbed" stroke-width="2.5"/>
+ <path transform="rotate(0)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(6)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(12)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(18)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(24)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(30)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(36)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(42)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(48)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(54)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(60)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(66)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(72)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(78)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(84)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(90)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(96)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(102)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(108)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(114)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(120)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(126)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(132)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(138)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(144)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(150)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(156)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(162)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(168)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(174)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(180)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(186)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(192)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(198)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(204)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(210)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(216)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(222)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(228)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(234)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(240)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(246)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(252)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(258)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(264)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(270)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(276)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(282)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(288)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(294)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(300)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(306)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(312)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(318)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(324)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(330)" stroke-width="2.4" d="M0 -60V-49"/><path transform="rotate(336)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(342)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(348)" stroke-width="1" d="M0 -60V-55"/><path transform="rotate(354)" stroke-width="1" d="M0 -60V-55"/>
+ <circle cy="27" r="15" fill="#d8edf0"/>
+ <path d="M0 27L7 20M-11 27H-8M11 27H8M0 16V19" stroke-width="2"/>
+ <path d="M-8 12L32-46" stroke="#ce4a2a" stroke-width="4"/>
+ <circle r="5" fill="#10384d"/>
+</g>
+<g transform="translate(292 18) rotate(14)">
+ <path d="M-10 145A19 19 0 1 0 10 145V14A10 10 0 0 0-10 14Z" fill="#fcf9e6" stroke-width="3"/>
+ <path d="M0 155V20" stroke="#cae3e0" stroke-width="8"/>
+ <path d="M0 155V64" stroke="#ea4f29" stroke-width="7"/>
+ <circle cy="161" r="13" fill="#ea4f29" stroke="none"/><path d="M4 16h13M4 22h7M4 28h7M4 34h7M4 40h7M4 46h13M4 52h7M4 58h7M4 64h7M4 70h7M4 76h13M4 82h7M4 88h7M4 94h7M4 100h7M4 106h13M4 112h7M4 118h7M4 124h7M4 130h7" transform="translate(13 1)" stroke-width="2"/>
+</g></g></svg>

@@ -28,11 +28,12 @@
     <main id="main">
       <div class="intro">
         <div class="kicker">
-          The measurement desk &nbsp; / &nbsp; Canadian records and Earth rotation
+          Instruments &amp; observations
         </div>
         <h1>{{TITLE}}</h1>
         <p>{{DESCRIPTION}}</p>
         {{COMMITMENTS}}
+        <img class="kit" src="./instruments.svg" width="384" height="220" alt="">
       </div>
       <p id="loading" role="status">Opening the collection…</p>
       <noscript
@@ -97,6 +98,11 @@
                   min="0"
                   step="1"
               /></label>
+              <div class="stepper" role="group" aria-label="Explore saved readings">
+                <button id="previous">Earlier</button><button id="lowest">Lowest</button>
+                <button id="highest">Highest</button><button id="following">Later</button>
+              </div>
+              <p class="hint" id="position" role="status"></p>
               <label
                 ><span id="knob"></span><input type="range" id="setting"
               /></label>

@@ -10,7 +10,7 @@ import {
   fail,
   link,
 } from './common.mjs';
-import { clean, derive, receipt } from './model.mjs';
+import { clean, derive, receipt, atExtreme } from './model.mjs';
 const gold = '#ffcf65',
   aqua = '#65e4dc',
   white = '#f4fbff',
@@ -236,6 +236,14 @@ async function main() {
         'end',
         15,
       );
+    $('previous').disabled = idx === 0;
+    $('following').disabled = idx === vals.length - 1;
+    const bound = v === low ? 'Lowest' : v === high ? 'Highest' : '';
+    const ties = bound && vals.filter(value => value === v).length;
+    $('position').textContent = 'Reading ' + (idx + 1) + ' of ' + vals.length +
+      ' · ' + v + ' ' + e.unit + ' · ' + r.time.slice(0, 16).replace('T', ' ') + ' UTC' +
+      (bound ? ' · ' + bound + ' in this series' : '') +
+      (ties > 1 ? ' (' + ties + ' tied). Press ' + bound + ' again for the next one.' : '');
     $('limits').textContent =
       vals.length +
       ' observations · Times in UTC · ' +
@@ -251,6 +259,13 @@ async function main() {
     const b = button(s.label, () => setup(all.find((r) => r.kind === kind).id));
     b.dataset.kind = kind;
     $('tabs').append(b);
+  }
+  for (const [id, step] of [['previous', -1], ['following', 1], ['lowest', 0], ['highest', 0]]) {
+    $(id).onclick = () => {
+      $('date').value = step ? idx + step :
+        atExtreme(e.rows.map(row => row.value), idx, id === 'highest');
+      draw();
+    };
   }
   $('date').oninput = $('setting').oninput = draw;
   $('place').onchange = () => setup($('place').value);

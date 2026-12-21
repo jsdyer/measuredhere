@@ -78,3 +78,10 @@ export function receipt(e, r, k) {
     adaptedBy: 'CoolCode.ca',
   };
 }
+
+// Step through ties in the published series, independent of the display setting.
+export function atExtreme(values, from, wantHigh) {
+  const limit = wantHigh ? Math.max(...values) : Math.min(...values);
+  const next = values.indexOf(limit, from + 1);
+  return next >= 0 ? next : values.indexOf(limit);
+}

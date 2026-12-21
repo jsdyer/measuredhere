@@ -237,3 +237,42 @@ output {
 #rot-plot{display:block;background:#edf8fb;border-radius:10px;width:100%;height:250px;cursor:crosshair;touch-action:pan-y}
 #rotation details{margin-top:1rem}
 #rotation button {min-height:44px}
+
+/* Instrument plate on ruled field paper */
+:root{--bg:#edeadf;--ink:#102f42;--paper:#fffdf6;--accent:#075d67;--line:#9faaa9;--link:#075169}
+body{background-image:linear-gradient(#165e7209 1px,transparent 1px),linear-gradient(90deg,#165e7209 1px,transparent 1px);background-size:20px 20px}
+.intro{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);column-gap:1.6rem;align-items:center;padding-block:1.15rem}
+.intro>*{grid-column:1;min-width:0}
+.intro .kit{grid-column:2;grid-row:1/7;align-self:center;width:100%;height:auto;max-height:228px}
+.intro h1{font:700 clamp(2.65rem,5.35vw,4.8rem)/1.02 Georgia,serif;letter-spacing:-.055em;margin:.36rem 0}
+.intro .kicker{letter-spacing:.14em;color:#804322;font-size:.73rem}
+.intro .kicker:before{content:"";display:inline-block;width:3rem;height:.86rem;margin-right:.6rem;background:repeating-linear-gradient(90deg,#81431a 0 2px,transparent 2px 6px);border-top:2px solid}
+.tabs{gap:0;border:1px solid #123b4c;overflow:visible;margin-bottom:.75rem;background:#fffdf6}
+.tabs button{border:0;border-radius:0;border-right:1px solid var(--line);background:transparent;position:relative;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--night);color:#fff4da;box-shadow:inset 0 -4px #efae44}
+.tabs button:not([aria-pressed=true]):hover{background:#ffedc2;color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-5px;outline:3px solid #dc7534;z-index:1}
+.panel{border-radius:5px}
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem;margin-bottom:.52rem}
+.stepper button{padding:.48rem .12rem;min-height:42px;font-weight:650;font-size:clamp(.82rem,1.2vw,.97rem);border-radius:4px}
+.stepper button:disabled{opacity:.48}
+#position{font-variant-numeric:tabular-nums;line-height:1.4;border-left:3px solid #df9332;padding-left:.65rem}
+#desk .frame{border:3px double #d5b378;border-radius:7px}
+@media(max-width:740px){
+ .intro{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.25rem .35rem;padding-block:.94rem}
+ .intro .kicker{font-size:.63rem;letter-spacing:.09em;grid-column:1/-1}
+ .intro h1{font-size:clamp(2.08rem,8.7vw,3.3rem);margin:.25rem 0}
+ .intro .kit{grid-row:2;grid-column:2}
+ .intro>*:not(h1,.kit){grid-column:1/-1}
+ .intro p{font-size:.96rem;margin-top:0}
+ .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabs button{min-height:44px;padding:.5rem .25rem;font-size:.9rem;border-bottom:1px solid var(--line)}
+ #desk .split>div{display:contents}
+ #desk .split{gap:.6rem}
+ #desk .frame{grid-row:6}
+ #desk .gap,#desk p{margin:0}
+ #desk #chartTitle{margin-block:1rem .4rem}
+ #desk .stepper{margin:0}
+}
+@media(max-width:365px){.stepper{grid-template-columns:1fr 1fr}}
+@media print{.intro .kit,.stepper{display:none}.intro{display:block}}
