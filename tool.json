@@ -1,7 +1,7 @@
 {
   "id": "measuredhere",
   "title": "Measured Here",
-  "description": "Find out how long the day you were born lasted. Explore Earth’s rotation, Canadian harbour levels, airport temperatures and official time.",
+  "description": "Race two spinning Earths to see which day lasted longer. Compare birthdays, harbour levels, airport temperatures and Canada’s official time.",
   "category": "field-kit",
   "tags": [
     "Canada",
@@ -19,7 +19,12 @@
     "Earth rotation",
     "length of day",
     "IERS",
-    "birthday"
+    "birthday",
+    "Christmas day",
+    "Canada Day",
+    "spin race",
+    "leap day",
+    "day length game"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/measuredhere/",

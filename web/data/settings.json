@@ -1,1 +1,85 @@
-{"first":"hfx","lessons":{"water":{"label":"Harbour height","index":8,"min":-1,"max":4,"step":0.05,"start":1},"air":{"label":"Air temperature","index":0,"min":0,"max":1,"step":1,"start":0},"clock":{"label":"Official time","index":7,"min":-10,"max":10,"step":0.1,"start":2}}}
+{
+  "first": "hfx",
+  "lessons": {
+    "water": {
+      "label": "Harbour height",
+      "index": 8,
+      "min": -1,
+      "max": 4,
+      "step": 0.05,
+      "start": 1
+    },
+    "air": {
+      "label": "Air temperature",
+      "index": 0,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "start": 0
+    },
+    "clock": {
+      "label": "Official time",
+      "index": 7,
+      "min": -10,
+      "max": 10,
+      "step": 0.1,
+      "start": 2
+    }
+  },
+  "races": [
+    {
+      "id": "christmas",
+      "label": "Christmas Day",
+      "question": "Which Christmas lasted longer?",
+      "dates": [
+        "1972-12-25",
+        "2022-12-25"
+      ]
+    },
+    {
+      "id": "halloween",
+      "label": "Halloween",
+      "question": "Which Halloween lasted longer?",
+      "dates": [
+        "2023-10-31",
+        "1985-10-31"
+      ]
+    },
+    {
+      "id": "canada",
+      "label": "Canada Day",
+      "question": "Which Canada Day lasted longer?",
+      "dates": [
+        "2017-07-01",
+        "2022-07-01"
+      ]
+    },
+    {
+      "id": "july",
+      "label": "July rematch",
+      "question": "Which July 1 lasted longer?",
+      "dates": [
+        "2021-07-01",
+        "2024-07-01"
+      ]
+    },
+    {
+      "id": "leap",
+      "label": "Leap day",
+      "question": "Which February 29 lasted longer?",
+      "dates": [
+        "2004-02-29",
+        "1972-02-29"
+      ]
+    },
+    {
+      "id": "january",
+      "label": "New Year’s Day",
+      "question": "Which New Year’s Day lasted longer?",
+      "dates": [
+        "2000-01-01",
+        "2021-01-01"
+      ]
+    }
+  ]
+}

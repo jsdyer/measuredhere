@@ -1,3 +1,4 @@
+import {startRace} from './race.mjs';
 import {initRotation} from './rotation.mjs';
 import {
   $,
@@ -131,13 +132,15 @@ const lessons = {
 async function main() {
   const [all, cfg] = await Promise.all([read('readings'), read('settings')]);
   let e, idx, k;
-  const rotation = initRotation();
-  function showRotation(on) {
+  let record;
+  const getRecord=()=>record??=(read('rotation').catch(err=>{record=null;throw err;}));
+  const rotation = initRotation(getRecord);
+  function showRotation(on,pair) {
     $('desk').hidden = $('explain').hidden = on;
     $('rotation').hidden = !on;
     if(on) {
       for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.kind === 'rotation'));
-      rotation.show();
+      return rotation.show(pair);
     }
   }
   const first =
@@ -293,6 +296,14 @@ async function main() {
   $('tabs').append(rotate);
   setup(first.id, true);
   if(params.get('series')==='rotation') showRotation(true);
+  getRecord().then(data=>startRace(data,cfg,async pair=>{
+    await showRotation(true,pair);
+    $('rot-date').focus({preventScroll:true});
+    $('rotation').scrollIntoView({block:'start'});
+  }, rotation.state)).catch(()=>{
+    $('start-spin').parentNode.hidden=true;
+    if(params.has('spin'))showRotation(true);
+  });
   ready(() => !$('rotation').hidden ? rotation.state() : ({ series: e.id, i: idx, setting: k }));
 }
 main().catch(fail);

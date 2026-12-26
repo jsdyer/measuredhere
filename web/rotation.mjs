@@ -1,10 +1,10 @@
-import {$, read, download, params} from './common.mjs';
+import {$, download, params} from './common.mjs';
 import {indexOfDate,isoAt,offsetText,duration,series,extremes} from './rotation-model.mjs';
 const id = name => $('rot-'+name);
 const fmt = new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
 const dateText = iso => fmt.format(Date.parse(iso));
 
-export function initRotation() {
+export function initRotation(getRecord) {
   let data,indices=[],selected,compare,pending;
   const chart=id('plot'), a=id('date'), b=id('other'), mode=id('mode'), cursor=id('cursor');
   function plot(){
@@ -36,6 +36,13 @@ export function initRotation() {
     g.closePath();g.fillStyle='#8bcfd6a6';g.fill();
     g.beginPath();indices.forEach((i,k)=>g.lineTo(x(k),y(data.offset[i]/10000)));
     g.lineWidth=2;g.strokeStyle='#006877';g.stroke();
+    const other=indices.indexOf(compare);
+    if(other!==-1 && selected!==compare){
+      const cx=x(other),cy=y(data.offset[compare]/10000);
+      g.fillStyle='#683395';g.fillRect(cx-1,top,2,base-top);
+      g.fillRect(cx-5,cy-5,10,10);
+      g.fillStyle='#fff';g.fillRect(cx-2,cy-2,4,4);
+    }
     const pos=indices.indexOf(selected);
     g.fillStyle='#99500a';g.fillRect(x(pos)-.7,top,1.4,base-top);
     g.beginPath();g.arc(x(pos),y(data.offset[selected]/10000),5,0,Math.PI*2);
@@ -57,11 +64,12 @@ export function initRotation() {
     cursor.max=indices.length-1;cursor.value=indices.indexOf(selected);
     cursor.setAttribute('aria-valuetext',point(selected));
     id('summary').textContent=indices.length+' samples · '+isoAt(data,indices[0])+' to '+isoAt(data,indices.at(-1))+' · Above zero means a longer day. Tap the chart to pick a date.';
+    if(selected!==compare&&indices.includes(compare))id('summary').textContent+=' Circle = selected day. Purple square = '+isoAt(data,compare)+'.';
     chart.setAttribute('aria-label', id('summary').textContent+' Selected '+point(selected));
     plot();
   }
   async function load(){
-    data=await read('rotation');
+    data=await getRecord();
     if(data.offset.length!==data.error.length||indexOfDate(data,data.last)!==data.offset.length-1)throw Error();
     const get=(key,def)=>{const i=indexOfDate(data,params.get(key));return i<0?def:i};
     selected=get('day',indexOfDate(data,'1967-07-01'));compare=get('other',data.offset.length-1);
@@ -95,8 +103,14 @@ export function initRotation() {
     draw();
   }
   return {
-    show(){
+    async show(pair){
       if(!pending)pending=load().catch(()=>{pending=null;id('load').textContent='The rotation record is unavailable. Try selecting this tab again.'});
+      await pending;
+      if(pair && indices.length){
+        [selected,compare]=pair.dates.map(iso=>indexOfDate(data,iso));
+        mode.value=pair.mode;
+        draw();
+      }
     },
     state:()=>indices.length?{series:'rotation',day:isoAt(data,selected),other:isoAt(data,compare),mode:mode.value}:{series:'rotation'}
   };

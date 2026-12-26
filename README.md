@@ -1,9 +1,9 @@
 # [Measured Here](https://coolcode.ca/measuredhere/)
 
-Trace a harbour height, an airport temperature or Canada’s clock offset back to its published value. Change one assumption and download the calculation.
+Race two dates on spinning Earths and find the biggest gap on your birthday. Trace a harbour height, an airport temperature or Canada’s clock offset back to its published value. Change one assumption and download the calculation.
 
 <!-- coolcode:guide -->
-Choose Earth rotation to compare any two days since 1962 and trace the same calendar date across years. Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together.
+Race two spinning Earths to guess which day lasted longer. Pick a birthday to find the longest and shortest readings for that date since 1962, then check the reported errors and chart every year. Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together.
 <!-- /coolcode:guide -->
 
 Use Earlier and Later to step one saved observation at a time. Lowest and Highest inspect published values within the current harbour, temperature or clock series. Repeated presses cycle through tied readings. Changing the illustration setting does not change which observation ranks highest or lowest. The existing share link retains your selection.
@@ -16,9 +16,15 @@ The [BIPM Circular T 466](https://webtai.bipm.org/ftp/pub/tai/Circular-T/cirt/ci
 
 ## Earth rotation
 
+[Race two Christmas Days](https://coolcode.ca/measuredhere/#spin=christmas&view=play) or [inspect the answer](https://coolcode.ca/measuredhere/#spin=christmas&view=answer). Each illustrated Earth turns once. The gap between finishes is magnified 200 times. The bars show the signed differences from 24 hours on the same scale. White ticks span one reported error on each side of the estimate. For this game only, touching or overlapping ranges count as “Too close”. You can replay the spin manually when reduced motion is enabled.
+
+Pick two dates to race, or use the birthday option to find the smallest and largest estimates for the first month and day across the published years. Only use Copy link if you want to include the dates in the shared link. See the data opens the original chart and download controls with the pair selected.
+
 [Compare the length of two days](https://coolcode.ca/measuredhere/#series=rotation). Credit the International Earth Rotation and Reference Systems Service, [IERS EOP 20u24 C04 at 00 UTC](https://datacenter.iers.org/data/latestVersion/EOP_20u24_C04_one_file_1962-now.txt). The LOD field in seconds is the departure from a mean solar day of 86,400 SI seconds. A negative offset corresponds to faster rotation. Each estimate has a formal error from LOD Er. Do not use tiny differences for a significance test. The graphs describe Earth rotation, independently of sunrise, time zones and leap seconds. February 29 compares only leap years. A partial latest year includes published dates only.
 
 ## Expand or customize
+
+The six race presets live in the `races` list in `web/data/settings.json`. Give each a stable ID, label, question and two distinct ISO dates. Keep published IDs tied to their original dates so old links stay valid. The race uses the same daily file as the plots.
 
 The weekly Pages refresh and manual dispatch run `python3 scripts/rotation.py`. To validate an offline copy add `--file PATH`. The importer checks the 1962 start, consecutive MJDs, units, bounds, last date and previous coverage. Stored integers represent 0.1 microseconds since the reference for offset, and 0.1 microseconds for error. A failed check leaves the published record intact. Use the dated JSON beside the data for the latest check. The optional link includes both selected dates in its fragment, which a recipient can read. No dates are sent to IERS.
 

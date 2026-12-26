@@ -6,11 +6,12 @@
     <meta name="description" content="{{DESCRIPTION}}" />
     <meta name="referrer" content="no-referrer" />
     <title>
-      How Canada measures water, temperature and time | Measured Here · CoolCode
+      Compare how long two days lasted, tides and temperature | Measured Here · CoolCode
     </title>
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./common.css" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./race.css" />
     <script type="module" src="./app.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
@@ -41,6 +42,79 @@
         below.</noscript
       >
       <div id="work" hidden>
+        <div class="quick" hidden>
+          <button id="start-spin">Earth race</button>
+          <button id="jump-chart">Birthdays &amp; dates</button>
+          <button id="jump-bench">Harbours, air &amp; clocks</button>
+        </div>
+        <section id="race" hidden aria-labelledby="race-title">
+          <div class="sky">
+            <div id="scope">Earth’s rotation · UTC</div>
+            <div id="orbits">
+              <div class="lane">
+                <button class="printable" id="planet-a" type="button">
+                  <span class="space"><canvas aria-hidden="true"></canvas></span>
+                  <span id="day-a"></span><strong id="value-a"></strong>
+                </button>
+                <div class="scale" hidden aria-hidden="true"><i></i><b></b></div>
+                <span class="err" hidden></span>
+              </div>
+              <div class="lane">
+                <button class="printable" id="planet-b" type="button">
+                  <span class="space"><canvas aria-hidden="true"></canvas></span>
+                  <span id="day-b"></span><strong id="value-b"></strong>
+                </button>
+                <div class="scale" hidden aria-hidden="true"><i></i><b></b></div>
+                <span class="err" hidden></span>
+              </div>
+            </div>
+            <div id="axis"></div>
+          </div>
+          <div class="controls-spin">
+            <label class="choose">Race <select id="event"></select></label>
+            <form id="pick-dates" hidden>
+              <div class="pair-dates"><label>First date<input type="date" id="first-day" required></label><label>Second date<input type="date" id="second-day" required></label></div>
+              <div class="small-actions">
+                <button type="submit">Race these days</button>
+                <button id="birthday" type="button">Biggest gap for first date</button>
+              </div>
+              <button id="cancel-dates" type="button">Cancel</button>
+              <p class="fine">Dates stay on this device unless you copy a link. The biggest gap compares the first month and day across years.</p>
+            </form>
+            <div id="spin-note" role="status"></div>
+            <div id="round-body">
+              <h2 id="race-title" tabindex="-1"></h2>
+              <div id="spin-play">
+                <p>Pick the slower Earth. A slower spin makes a day a little longer.</p>
+                <div class="decide">
+                  <button id="left"></button><button id="close">Too close</button><button id="right"></button>
+                </div>
+                <p class="fine">Choose “Too close” when the two reported error ranges overlap.</p>
+              </div>
+              <div id="finish" hidden>
+                <p id="finding"></p>
+                <div class="decide"><button id="next-spin">Next race →</button><button id="inspect">See the data ↓</button></div>
+              </div>
+              <div class="small-actions">
+                <button id="replay" hidden>Replay spin</button>
+                <button id="spin-another">Pick dates</button>
+                <button id="send-spin">Copy link</button>
+              </div>
+              <div role="status" id="spin-shared"></div>
+              <input id="spin-address" aria-label="Copy race address" readonly hidden>
+            </div>
+          </div>
+          <div class="spin-foot">
+            <a href="https://datacenter.iers.org/data/latestVersion/EOP_20u24_C04_one_file_1962-now.txt">IERS C04</a>
+            <span id="checked"></span>
+            <details><summary>How the race works</summary>
+              <p>These daily estimates measure Earth’s rotation at 00 UTC. A standard day is 86,400 seconds. Daylight, time zones and clock changes are separate. The bars start at 24 hours and the whiskers show each published error.</p>
+              <p>One millisecond (ms) is a thousandth of a second. Each globe makes one illustrative turn. The animation compresses a day into about a second and a half and enlarges the gap 200 times. The slower Earth finishes last.</p>
+              <p>We count touching or overlapping error ranges as too close to call. That’s a game rule. The values are estimates and these ranges are not a statistical test.</p>
+              <div id="proof"></div>
+            </details>
+          </div>
+        </section>
         <div id="tabs" class="tabs"></div>
         <section class="panel" id="rotation" hidden>
           <h2>How long was the day you were born?</h2>
@@ -54,7 +128,7 @@
                   <label>Compare with<input id="rot-other" type="date" required></label>
                 </div>
                 <p class="hint" id="rot-period"></p>
-                <div class="row"><button id="rot-latest">Latest</button><button id="rot-short">Shortest day</button><button id="rot-long">Longest day</button></div>
+                <div class="row"><button id="rot-latest">Latest</button><button id="rot-short">Shortest day</button><button id="rot-long">Longest day</button><button hidden id="from-chart">Race these dates ↑</button></div>
                 <p class="hint">The buttons use the full record. Your dates stay in your browser unless you share them.</p>
               </div>
               <article class="frame" aria-live="polite">

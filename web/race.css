@@ -1,0 +1,92 @@
+header{padding-block:.58rem}
+.intro{grid-template-columns:minmax(0,1fr) minmax(180px,25%);padding-block:.65rem .25rem}
+.intro h1{font-size:clamp(2.25rem,4.55vw,3.65rem);margin:.22rem 0}
+.intro .kit{max-height:154px}
+.intro p{max-width:70ch;margin:.2rem 0}
+.quick,.small-actions,.decide,.spin-foot{display:flex;gap:.4rem 1.05rem;align-items:center;flex-wrap:wrap}
+.quick button,.small-actions button,#cancel-dates{padding:.25rem 0;background:transparent;border:0;font-size:.93rem;text-decoration:underline;text-underline-offset:4px;color:var(--link)}
+.quick button:hover,.small-actions button:hover,#cancel-dates:hover{color:#993c07}
+.quick{margin-bottom:.5rem}
+#race{--dark:#102342;--gold:#ffcc75;display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch;overflow:hidden;background:#fffdf2;border:2px solid var(--dark);border-radius:16px;color:var(--dark);box-shadow:0 5px 0 var(--dark);margin-bottom:1.5rem}
+#race *{min-width:0}
+.sky{display:flex;flex-direction:column;justify-content:space-between;align-items:center;background-color:#0c1933;background-image:radial-gradient(ellipse at 80% 65%,#28507a4a,transparent 64%),url(./sky.svg);background-size:auto,460px 275px;color:white;padding:17px 13px 14px}
+#scope{color:#fff0cb;font-weight:730;font-size:.8rem;letter-spacing:.135em;text-transform:uppercase}
+#orbits{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;padding:.75rem 0}
+.lane{--tone:#8af3d6;text-align:center;display:flex;flex-direction:column}
+.lane+.lane{--tone:#ffce83}
+.lane button{background:transparent;color:#f2fbff;border:none;width:100%;padding:0;flex:1;display:flex;align-items:center;flex-direction:column;justify-content:space-between;gap:4px;font-size:clamp(.93rem,1.85vw,1.19rem);line-height:1.25}
+.lane button[aria-disabled=true]{cursor:default}
+.lane button:focus-visible{outline:3px solid #ffea74}
+.lane button:hover:not([aria-disabled=true]) .space{transform:scale(1.045)}
+.lane strong{color:var(--tone);font-size:clamp(1.26rem,2.5vw,1.65rem)}
+.space{position:relative;display:grid;place-items:center;width:85%;max-width:202px;aspect-ratio:1;border-radius:50%;margin:.2rem auto .65rem;box-shadow:0 0 16px #58dff755,inset 0 0 0 1px #9be7ed}
+.space:before,.space:after{content:"";position:absolute;inset:-4.8%;border:1px dashed var(--tone);opacity:.68;border-radius:50%}
+.space:after{opacity:1;border:0;inset:-7% auto auto 47%;width:5%;height:5%;background:var(--tone);box-shadow:0 0 9px var(--tone)}
+.space canvas{max-width:100%;aspect-ratio:1;width:100%;height:auto;display:block;border-radius:50%}
+.longer button>span:nth-child(2){color:var(--dark);background:var(--tone);padding:0 .45em;border-radius:5px}
+.scale{height:12px;position:relative;isolation:isolate;background:#7193af52;margin:10px 3px 6px;border-radius:4px}
+.scale:before{content:"";width:1px;position:absolute;left:50%;top:-4px;bottom:-4px;background:white}
+.scale i{background:var(--tone);position:absolute;top:0;height:100%}
+.scale b{position:absolute;border-inline:2px solid #fffcfc;top:0;height:100%;box-shadow:0 0 0 1px #21395d;min-width:2px;background:linear-gradient(transparent 45%,white 45% 55%,transparent 55%)}
+#axis,.err{color:#e1edff;font-size:.85rem;text-align:center}
+.controls-spin{align-self:center;padding:clamp(15px,2.25vw,28px);font-size:1.07rem}
+.choose{display:flex;gap:10px;align-items:center}
+.choose select{flex:1;margin:0;background:white;font-weight:600}
+#race-title{font:700 clamp(1.85rem,3.2vw,2.65rem)/1.03 Georgia,serif;letter-spacing:-.04em;margin:1rem 0 .65rem;text-wrap:balance}
+.controls-spin p{margin:.6rem 0 .93rem;line-height:1.44}
+.fine,#spin-note,#spin-shared,.spin-foot{font-size:.88rem;line-height:1.35}
+#spin-note:not(:empty){margin-top:.85rem;color:#913e0b}
+.decide{gap:.5rem}
+.decide button,#pick-dates button[type=submit]{flex:1;padding:.52rem .25rem;font-size:1rem;background:var(--dark);color:white;border:2px solid var(--dark);box-shadow:0 3px 0 var(--dark)}
+.decide #right,.decide #left,.decide #inspect{background:#98eadc;color:var(--dark)}
+.decide #right{background:#ffd596}
+.decide button:hover,#pick-dates button[type=submit]:hover{background:#08626a!important;color:white!important}
+.decide #close{flex:1.16}
+#finish{margin-bottom:.55rem}
+.spin-foot{grid-column:1/-1;border-top:1px solid var(--dark);background:#daefea;padding:12px 18px;gap:.4rem .75rem}
+.spin-foot details{margin:0 0 0 auto;padding:0;border:0;background:none}
+.spin-foot details[open]{width:100%;margin:8px 0 0}
+.spin-foot a,.spin-foot summary{font-weight:700}
+.spin-foot p{max-width:78ch;margin:.6rem 0}
+.pair-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(147px,100%),1fr));gap:10px;margin-block:.9rem}
+.pair-dates input{width:100%;background:white}
+@media(max-width:790px){
+ header{font-size:.82rem;gap:.28rem}
+ .intro{grid-template-columns:1fr 27%;padding:.65rem 0 0}
+ .intro .kicker{display:none}
+ .intro h1{font-size:clamp(1.9rem,8.8vw,2.9rem);grid-row:1}
+ .intro .kit{grid-row:1;max-height:86px}
+ .intro p{font-size:.93rem;grid-column:1/-1}
+ .quick{gap:.1rem .8rem;margin:0 0 .35rem}
+ .quick button{font-size:.82rem;min-height:38px}
+ #race{grid-template-columns:1fr}
+ #orbits{padding:.43rem 0;gap:8px}
+ .space{max-width:142px;width:80%;margin-bottom:.58rem}
+ .sky{padding:10px 8px}
+ #axis,.err{font-size:.76rem}
+ #scope{font-size:.71rem}
+ .lane button{gap:2px}
+ .lane strong{font-size:clamp(1rem,4.5vw,1.25rem)}
+ .controls-spin{padding:12px 14px 6px;font-size:.96rem}
+ #race-title{font-size:clamp(1.52rem,6vw,1.9rem);margin-top:.65rem}
+ .controls-spin p{margin:.5rem 0 .63rem}
+ #spin-play .fine{margin:.9rem 0 .12rem}
+ .decide button{font-size:.92rem}
+ .small-actions{gap:0 .74rem}
+ .small-actions button{font-size:.86rem}
+ .fine,.spin-foot{font-size:.79rem}
+ .spin-foot{padding:9px 14px}
+ .spin-foot details{margin-left:0}
+}
+@media(max-width:490px){
+ .quick button#jump-bench{display:none}
+ .controls-spin label select{font-size:.94rem}
+ .intro h1{white-space:nowrap}
+ .decide #close{white-space:nowrap;font-size:.84rem}
+}
+@media print{
+ #race{display:block;break-inside:avoid;box-shadow:none}
+ .sky{padding:10px}
+ #race .space{width:110px}
+ .quick,.small-actions,.choose,.decide,.scale,.spin-foot details{display:none}
+}
